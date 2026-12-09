@@ -264,22 +264,38 @@
     window.open(waUrl, "_blank", "noopener,noreferrer");
   });
 
-  // --- Interactive Tiger Emoji: Click 10 Times to Open Effect ---
+  // --- Pre-Homepage Sealed Tiger Letter Gate (Click 10 times to open) ---
   const egg = cfg.tigerEgg || {};
   const clicksRequired = egg.clicksRequired || 10;
+  const introGate = document.getElementById("intro-gate");
+  const envelope = document.getElementById("tiger-envelope");
+  const sealBtn = document.getElementById("tiger-seal-btn");
+  const sealCountEl = document.getElementById("seal-count");
+  const envelopeHint = document.getElementById("envelope-hint");
+  const enterSiteBtn = document.getElementById("enter-site-btn");
   const tigerBtn = document.getElementById("tiger-tap-btn");
   const tigerSecretModal = document.getElementById("tiger-secret-modal");
   const closeTigerSecretBtn = document.getElementById("close-tiger-secret-btn");
   const burstLayer = document.getElementById("burst-layer");
 
+  document.getElementById("envelope-label").textContent =
+    egg.envelopeLabel || "Specially for Gouthami";
+  document.getElementById("letter-title").textContent =
+    egg.title || "🐯 ROAR! Specially for Gouthami!";
+  document.getElementById("letter-msg").textContent =
+    egg.message ||
+    "Special VIP surprise unlocked! Enjoy exclusive access and mention code T37GOUTHAMI on WhatsApp for your special discount.";
+  envelopeHint.textContent =
+    egg.envelopeHint || `Tap the 🐯 Tiger Seal ${clicksRequired} times to open the letter`;
+
   document.getElementById("tiger-secret-title").textContent =
-    egg.title || "🐯 ROAR! Secret Tiger Vault Opened!";
+    egg.title || "🐯 ROAR! Specially for Gouthami!";
   document.getElementById("tiger-secret-msg").textContent =
     egg.message ||
-    "Special VIP surprise unlocked for Gouthami! Mention code T37GOUTHAMI on WhatsApp.";
+    "Special VIP surprise unlocked! Enjoy exclusive access and mention code T37GOUTHAMI on WhatsApp for your special discount.";
 
-  let tigerTapCount = 0;
-  let tapResetTimer;
+  let sealTapCount = 0;
+  sealCountEl.textContent = `0/${clicksRequired}`;
 
   function spawnTigerBurst(originX, originY) {
     const emojis = ["🐯", "🐅", "🐾", "✨", "🔥", "🧡"];
@@ -299,30 +315,25 @@
     }
   }
 
-  tigerBtn.addEventListener("click", () => {
-    tigerTapCount += 1;
-    clearTimeout(tapResetTimer);
-    tapResetTimer = setTimeout(() => {
-      tigerTapCount = 0;
-      tigerBtn.classList.remove("charging");
-    }, 3500);
+  sealBtn.addEventListener("click", () => {
+    if (envelope.classList.contains("is-open")) return;
+    sealTapCount += 1;
+    sealCountEl.textContent = `${sealTapCount}/${clicksRequired}`;
+    sealBtn.classList.remove("is-tapped");
+    void sealBtn.offsetWidth;
+    sealBtn.classList.add("is-tapped");
 
-    tigerBtn.classList.remove("is-tapped");
-    void tigerBtn.offsetWidth;
-    tigerBtn.classList.add("is-tapped", "charging");
-
-    if (tigerTapCount < clicksRequired) {
-      showToast(`🐯 ${tigerTapCount}/${clicksRequired} taps...`);
+    if (sealTapCount < clicksRequired) {
+      const remaining = clicksRequired - sealTapCount;
+      envelopeHint.textContent = `🐯 ${remaining} more ${remaining === 1 ? "tap" : "taps"} to open the letter!`;
       return;
     }
 
-    // 10th click: reset counter, fire burst + open effect!
-    tigerTapCount = 0;
-    tigerBtn.classList.remove("charging");
-    const rect = tigerBtn.getBoundingClientRect();
+    // 10th tap: open envelope, slide out letter, fire burst!
+    const rect = sealBtn.getBoundingClientRect();
     spawnTigerBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
-    tigerSecretModal.classList.remove("hidden");
-    showToast("🐯 ROAR! Secret Tiger Vault Opened!");
+    envelope.classList.add("is-open");
+    envelopeHint.textContent = "🐯 Letter opened! Tap Open Homepage below.";
 
     if (egg.alsoRevealCards) {
       renderRevealedBox(
@@ -340,6 +351,21 @@
         "VIP-10-TAP"
       );
     }
+  });
+
+  enterSiteBtn.addEventListener("click", () => {
+    introGate.classList.add("is-exiting");
+    document.body.classList.remove("intro-locked");
+    setTimeout(() => {
+      introGate.classList.add("hidden");
+    }, 450);
+  });
+
+  // Homepage floating 🐯 button lets user view the VIP note anytime
+  tigerBtn.addEventListener("click", () => {
+    const rect = tigerBtn.getBoundingClientRect();
+    spawnTigerBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    tigerSecretModal.classList.remove("hidden");
   });
 
   closeTigerSecretBtn.addEventListener("click", () => {

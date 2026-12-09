@@ -7,7 +7,40 @@
   <meta name="description" content="Unlock the T37 Digital Colouring Book (₹99) or reveal the Instagram General Service (₹5,000) via secure NPCI UPI QR and WhatsApp." />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="intro-locked">
+  <!-- Pre-Homepage Sealed Tiger Letter Gate (Tap 🐯 10 times to open) -->
+  <div id="intro-gate" class="intro-gate" role="dialog" aria-modal="true" aria-label="Sealed Tiger Letter">
+    <div class="envelope-stage" id="envelope-stage">
+      <div class="envelope-label" id="envelope-label">Specially for Gouthami</div>
+
+      <div class="envelope" id="tiger-envelope">
+        <div class="envelope-back"></div>
+
+        <!-- Letter sliding out when opened -->
+        <div class="letter-sheet" id="letter-sheet">
+          <div class="letter-badge">🐯 T37 VIP LETTER</div>
+          <h2 id="letter-title">🐯 ROAR! Specially for Gouthami!</h2>
+          <p id="letter-msg">Special VIP surprise unlocked! Enjoy exclusive access and mention code T37GOUTHAMI on WhatsApp for your special discount.</p>
+          <div class="tiger-code-pill">VIP CODE: <strong>T37GOUTHAMI</strong></div>
+          <button type="button" id="enter-site-btn" class="btn btn-book" style="margin-top: 12px;">
+            Open Homepage →
+          </button>
+        </div>
+
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+
+        <!-- Tap 10 times Tiger Wax Seal -->
+        <button type="button" id="tiger-seal-btn" class="tiger-seal" aria-label="Tap tiger seal 10 times to open letter">
+          <span class="seal-emoji" aria-hidden="true">🐯</span>
+          <span class="seal-count" id="seal-count">0/10</span>
+        </button>
+      </div>
+
+      <p class="envelope-hint" id="envelope-hint">Tap the 🐯 Tiger Seal 10 times to open the letter</p>
+    </div>
+  </div>
+
   <!-- Rolling Top Announcement Bar -->
   <div class="marquee-bar" role="region" aria-label="Special announcement">
     <div class="marquee-track" id="marquee-track">
@@ -18,8 +51,8 @@
     </div>
   </div>
 
-  <!-- Interactive Tiger Emoji Trigger (Click 10 times to open effect) -->
-  <button type="button" id="tiger-tap-btn" class="tiger-fab" aria-label="Tiger surprise button" title="Tap the tiger">
+  <!-- Interactive Tiger Emoji Trigger on Homepage -->
+  <button type="button" id="tiger-tap-btn" class="tiger-fab" aria-label="Replay tiger letter" title="Tap 10 times for VIP letter">
     <span class="tiger-face" aria-hidden="true">🐯</span>
     <span class="tiger-ring" id="tiger-ring" aria-hidden="true"></span>
   </button>

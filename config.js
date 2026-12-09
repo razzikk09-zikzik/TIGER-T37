@@ -10,9 +10,10 @@ window.SITE_CONFIG = {
 
   tigerEgg: {
     clicksRequired: 10,
-    title: "🐯 ROAR! Secret Tiger Vault Opened!",
-    message: "Special VIP surprise unlocked for Gouthami! Enjoy priority support and a special discount on your order—mention code T37GOUTHAMI on WhatsApp.",
-    // Set to true if you also want 10 clicks to reveal the locked preview boxes for demos
+    envelopeLabel: "Specially for Gouthami",
+    envelopeHint: "Tap the 🐯 Tiger Seal 10 times to open the letter",
+    title: "🐯 ROAR! Specially for Gouthami!",
+    message: "Special VIP surprise unlocked! Enjoy exclusive access and mention code T37GOUTHAMI on WhatsApp for your special discount.",
     alsoRevealCards: false
   },
 
