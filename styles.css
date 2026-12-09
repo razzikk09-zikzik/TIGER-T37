@@ -623,3 +623,122 @@ img {
   z-index: 100;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
 }
+
+/* Interactive Tiger Emoji Button (Click 10 times to open effect) */
+.tiger-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 80;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 122, 24, 0.65);
+  background: radial-gradient(circle at top left, #282018, #14161c);
+  box-shadow: 0 10px 26px rgba(255, 122, 24, 0.3);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: transform 0.14s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tiger-fab:active {
+  transform: scale(0.9);
+}
+
+.tiger-fab.is-tapped {
+  animation: tiger-pop 0.26s ease;
+}
+
+.tiger-face {
+  font-size: 1.85rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.tiger-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  pointer-events: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tiger-fab.charging .tiger-ring {
+  border-color: rgba(255, 179, 71, 0.85);
+}
+
+@keyframes tiger-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.22) rotate(-8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.tiger-open-card {
+  border-color: rgba(255, 122, 24, 0.55);
+  background: radial-gradient(circle at top, rgba(255, 122, 24, 0.2), var(--surface) 60%);
+  animation: portal-open 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes portal-open {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-6deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.05) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.tiger-open-emoji {
+  font-size: 3.4rem;
+  line-height: 1;
+  margin-bottom: 10px;
+  animation: tiger-pop 0.6s ease 2;
+}
+
+.tiger-code-pill {
+  display: inline-block;
+  background: rgba(255, 122, 24, 0.18);
+  border: 1px dashed rgba(255, 179, 71, 0.7);
+  color: var(--book-2);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+/* Particle Burst Layer */
+.burst-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 110;
+  overflow: hidden;
+}
+
+.burst-particle {
+  position: fixed;
+  font-size: 1.5rem;
+  line-height: 1;
+  user-select: none;
+  animation: burst-fly 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes burst-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.5) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot));
+  }
+}

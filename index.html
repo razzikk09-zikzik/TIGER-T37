@@ -11,12 +11,18 @@
   <!-- Rolling Top Announcement Bar -->
   <div class="marquee-bar" role="region" aria-label="Special announcement">
     <div class="marquee-track" id="marquee-track">
-      <span class="marquee-item">✨ SPECIALLY FOR GOUTHAMI • SPECIAL DISCOUNT FOR GOUTHAMI • EXCLUSIVE ACCESS ✨</span>
-      <span class="marquee-item" aria-hidden="true">✨ SPECIALLY FOR GOUTHAMI • SPECIAL DISCOUNT FOR GOUTHAMI • EXCLUSIVE ACCESS ✨</span>
-      <span class="marquee-item" aria-hidden="true">✨ SPECIALLY FOR GOUTHAMI • SPECIAL DISCOUNT FOR GOUTHAMI • EXCLUSIVE ACCESS ✨</span>
-      <span class="marquee-item" aria-hidden="true">✨ SPECIALLY FOR GOUTHAMI • SPECIAL DISCOUNT FOR GOUTHAMI • EXCLUSIVE ACCESS ✨</span>
+      <span class="marquee-item">🐯 SPECIALLY FOR GOUTHAMI • SPECIAL DISCOUNT FOR GOUTHAMI • EXCLUSIVE ACCESS 🐅</span>
+      <span class="marquee-item" aria-hidden="true">🐯 SPECIALLY FOR GOUTHAMI • SPECIAL DISCOUNT FOR GOUTHAMI • EXCLUSIVE ACCESS 🐅</span>
+      <span class="marquee-item" aria-hidden="true">🐯 SPECIALLY FOR GOUTHAMI • SPECIAL DISCOUNT FOR GOUTHAMI • EXCLUSIVE ACCESS 🐅</span>
+      <span class="marquee-item" aria-hidden="true">🐯 SPECIALLY FOR GOUTHAMI • SPECIAL DISCOUNT FOR GOUTHAMI • EXCLUSIVE ACCESS 🐅</span>
     </div>
   </div>
+
+  <!-- Interactive Tiger Emoji Trigger (Click 10 times to open effect) -->
+  <button type="button" id="tiger-tap-btn" class="tiger-fab" aria-label="Tiger surprise button" title="Tap the tiger">
+    <span class="tiger-face" aria-hidden="true">🐯</span>
+    <span class="tiger-ring" id="tiger-ring" aria-hidden="true"></span>
+  </button>
 
   <main class="page-wrap">
     <div class="sections-grid">
@@ -253,6 +259,18 @@
     </div>
   </div>
 
+  <!-- Secret Tiger 10-Click Open Effect Modal -->
+  <div id="tiger-secret-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Secret Tiger Surprise">
+    <div class="modal-card tiger-open-card">
+      <div class="tiger-open-emoji" aria-hidden="true">🐯</div>
+      <h2 id="tiger-secret-title" class="terms-title" style="text-align:center;">🐯 ROAR! Secret Tiger Vault Opened!</h2>
+      <p id="tiger-secret-msg" class="block-desc" style="margin-bottom: 14px;"></p>
+      <div class="tiger-code-pill">VIP CODE: <strong>T37GOUTHAMI</strong></div>
+      <button type="button" id="close-tiger-secret-btn" class="btn btn-book" style="margin-top: 14px;">Awesome! Continue</button>
+    </div>
+  </div>
+
+  <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="config.js"></script>

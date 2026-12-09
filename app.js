@@ -264,6 +264,91 @@
     window.open(waUrl, "_blank", "noopener,noreferrer");
   });
 
+  // --- Interactive Tiger Emoji: Click 10 Times to Open Effect ---
+  const egg = cfg.tigerEgg || {};
+  const clicksRequired = egg.clicksRequired || 10;
+  const tigerBtn = document.getElementById("tiger-tap-btn");
+  const tigerSecretModal = document.getElementById("tiger-secret-modal");
+  const closeTigerSecretBtn = document.getElementById("close-tiger-secret-btn");
+  const burstLayer = document.getElementById("burst-layer");
+
+  document.getElementById("tiger-secret-title").textContent =
+    egg.title || "🐯 ROAR! Secret Tiger Vault Opened!";
+  document.getElementById("tiger-secret-msg").textContent =
+    egg.message ||
+    "Special VIP surprise unlocked for Gouthami! Mention code T37GOUTHAMI on WhatsApp.";
+
+  let tigerTapCount = 0;
+  let tapResetTimer;
+
+  function spawnTigerBurst(originX, originY) {
+    const emojis = ["🐯", "🐅", "🐾", "✨", "🔥", "🧡"];
+    for (let i = 0; i < 24; i += 1) {
+      const span = document.createElement("span");
+      span.className = "burst-particle";
+      span.textContent = emojis[i % emojis.length];
+      const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.3;
+      const dist = 110 + Math.random() * 190;
+      span.style.left = `${originX}px`;
+      span.style.top = `${originY}px`;
+      span.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+      span.style.setProperty("--ty", `${Math.sin(angle) * dist - 40}px`);
+      span.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 320)}deg`);
+      burstLayer.appendChild(span);
+      setTimeout(() => span.remove(), 1200);
+    }
+  }
+
+  tigerBtn.addEventListener("click", () => {
+    tigerTapCount += 1;
+    clearTimeout(tapResetTimer);
+    tapResetTimer = setTimeout(() => {
+      tigerTapCount = 0;
+      tigerBtn.classList.remove("charging");
+    }, 3500);
+
+    tigerBtn.classList.remove("is-tapped");
+    void tigerBtn.offsetWidth;
+    tigerBtn.classList.add("is-tapped", "charging");
+
+    if (tigerTapCount < clicksRequired) {
+      showToast(`🐯 ${tigerTapCount}/${clicksRequired} taps...`);
+      return;
+    }
+
+    // 10th click: reset counter, fire burst + open effect!
+    tigerTapCount = 0;
+    tigerBtn.classList.remove("charging");
+    const rect = tigerBtn.getBoundingClientRect();
+    spawnTigerBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    tigerSecretModal.classList.remove("hidden");
+    showToast("🐯 ROAR! Secret Tiger Vault Opened!");
+
+    if (egg.alsoRevealCards) {
+      renderRevealedBox(
+        bookLockedBox,
+        bookRevealedBox,
+        book.revealedTitle || "T37 Colouring Book — Unlocked!",
+        book.revealedDetails || [],
+        "VIP-10-TAP"
+      );
+      renderRevealedBox(
+        igLockedBox,
+        igRevealedBox,
+        svc.revealedTitle || "Surprise Instagram Service — Unlocked!",
+        svc.revealedDetails || [],
+        "VIP-10-TAP"
+      );
+    }
+  });
+
+  closeTigerSecretBtn.addEventListener("click", () => {
+    tigerSecretModal.classList.add("hidden");
+  });
+  tigerSecretModal.addEventListener("click", (e) => {
+    if (e.target === tigerSecretModal) tigerSecretModal.classList.add("hidden");
+  });
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
