@@ -1,14 +1,10 @@
-# T37 Vandalur Tiger Hub
+# Instagram Service — Pay to Reveal (₹5,000)
 
-Single-page, mobile-optimized site featuring:
-1. Latest updates on Vandalur Zoo's escaped tiger **T37 (GFD-22)**
-2. Interactive **Example Tiger Book Preview** (How to Catch a Tiger & Tiger Facts)
-3. **Block 1 (₹99):** T37 Vandalur Tiger Colouring Book PDF preview with UPI QR (`raziknishath@okaxis`) + WhatsApp delivery prompt
-4. **Block 2 (₹5,000):** Instagram General Service (locked until ₹5,000 UPI payment confirmation + WhatsApp handoff)
+Mobile-optimized single-card page where visitors pay **₹5,000** via Razik's UPI QR (`raziknishath@okaxis`) and enter their payment reference (UTR) to reveal the surprise Instagram service details and connect on WhatsApp.
 
-## Quick Setup Before Sharing
-Edit `config.js` and add your WhatsApp number (with country code, no `+` or spaces), e.g.:
+## Quick Setup
+Edit `config.js` to set your WhatsApp number (country code + digits, e.g. `"919876543210"`) and customize `revealedDetails`:
 ```js
 sellerWhatsApp: "919876543210"
 ```
-Then push to GitHub and deploy directly on Vercel as a static site (root directory `./`).
+Deploy directly on Vercel as a static site (root directory `./`).
