@@ -43,6 +43,18 @@
     if (e.target === modal) modal.classList.add("hidden");
   });
 
+  // Terms & Conditions modal
+  const termsModal = document.getElementById("terms-modal");
+  const openTermsModal = () => termsModal.classList.remove("hidden");
+  const closeTermsModal = () => termsModal.classList.add("hidden");
+
+  document.getElementById("open-terms-btn").addEventListener("click", openTermsModal);
+  document.getElementById("footer-terms-btn").addEventListener("click", openTermsModal);
+  document.getElementById("close-terms-btn").addEventListener("click", closeTermsModal);
+  termsModal.addEventListener("click", (e) => {
+    if (e.target === termsModal) closeTermsModal();
+  });
+
   // Copy UPI ID
   document.getElementById("copy-upi-btn").addEventListener("click", async () => {
     try {
@@ -97,6 +109,12 @@
     const handle = document.getElementById("ig-handle").value.trim();
     const buyerWa = document.getElementById("ig-wa").value.trim();
     const utr = document.getElementById("ig-utr").value.trim();
+    const agreed = document.getElementById("ig-terms").checked;
+
+    if (!agreed) {
+      showToast("Please accept the Terms & Conditions to continue.");
+      return;
+    }
 
     if (!name || !handle || !buyerWa || utr.length < 4) {
       showToast("Please enter your name, Instagram @handle, WhatsApp number, and UPI Ref.");

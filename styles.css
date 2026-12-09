@@ -381,3 +381,68 @@ img {
   z-index: 100;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
 }
+
+.terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.terms-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--ig-2);
+  flex-shrink: 0;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #ff8bc2;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.card-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.terms-card {
+  max-width: 500px;
+  text-align: left;
+}
+
+.terms-title {
+  font-size: 1.12rem;
+  margin-bottom: 10px;
+}
+
+.terms-body {
+  display: grid;
+  gap: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+  padding-right: 4px;
+}
+
+.terms-body strong {
+  color: var(--text);
+}

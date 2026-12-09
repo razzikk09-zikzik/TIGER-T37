@@ -77,12 +77,21 @@
             <input id="ig-utr" type="text" required minlength="4" placeholder="Enter 12-digit UTR / Ref" />
           </div>
         </div>
+        <label class="terms-check">
+          <input id="ig-terms" type="checkbox" required checked />
+          <span>I agree to the <button type="button" class="link-btn" id="open-terms-btn">Terms &amp; Conditions</button> (NPCI/UPI secure payment &amp; service terms).</span>
+        </label>
         <button type="submit" class="btn btn-ig">
           I Paid ₹5,000 — Reveal Surprise &amp; Open WhatsApp
         </button>
       </form>
 
       <div id="ig-wa-result" class="wa-prompt-result hidden" aria-live="polite"></div>
+
+      <footer class="card-footer">
+        <span>Secured via NPCI UPI (RBI-regulated banking rails) • No card/PIN stored on this site</span>
+        <button type="button" class="link-btn" id="footer-terms-btn">View Terms &amp; Conditions</button>
+      </footer>
     </section>
   </main>
 
@@ -92,6 +101,21 @@
       <img id="lightbox-img" src="assets/upi-qr.jpg" alt="Razik UPI QR Code" />
       <p id="lightbox-caption" class="block-desc" style="margin-bottom: 12px;"></p>
       <button type="button" id="close-lightbox-btn" class="btn btn-secondary" style="width: 100%;">Close</button>
+    </div>
+  </div>
+
+  <!-- Terms & Conditions Modal -->
+  <div id="terms-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Terms and Conditions">
+    <div class="modal-card terms-card">
+      <h2 class="terms-title">Terms &amp; Conditions</h2>
+      <div class="terms-body">
+        <p><strong>1. Secure UPI Payment Infrastructure:</strong> Payments are processed directly through India's Unified Payments Interface (<strong>UPI</strong>), operated by the National Payments Corporation of India (<strong>NPCI</strong>) over <strong>RBI-regulated</strong> banking rails via your chosen UPI app (GPay, PhonePe, Paytm, BHIM, etc.). This website never collects, views, or stores your bank login, card details, or UPI PIN.</p>
+        <p><strong>2. Independent Service &amp; Verification:</strong> This service is provided independently by Razik and is not endorsed by or affiliated with RBI, NPCI, or Instagram/Meta. After transferring ₹5,000, submitting a valid 12-digit UTR/reference reveals the service scope and routes confirmation directly to WhatsApp for manual UTR verification.</p>
+        <p><strong>3. Legal &amp; Platform Compliance:</strong> All Instagram consulting, optimization, and growth services are carried out strictly within applicable Indian laws and Instagram's community/platform policies. No unauthorized account access, unlawful activity, or prohibited automation is offered.</p>
+        <p><strong>4. Delivery, Refunds &amp; Support:</strong> Service onboarding begins once your ₹5,000 UPI payment is verified on WhatsApp. If a duplicate or failed debit occurs, bank/NPCI auto-reversal timelines apply; for verified orders not yet initiated, refund or support requests can be raised directly via WhatsApp.</p>
+        <p><strong>5. Privacy:</strong> Details entered here (Name, Instagram @handle, WhatsApp number, and UTR) are used solely to verify your payment and deliver your service via WhatsApp.</p>
+      </div>
+      <button type="button" id="close-terms-btn" class="btn btn-secondary">Close</button>
     </div>
   </div>
 
