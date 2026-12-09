@@ -1,4 +1,4 @@
-// Configuration for Instagram Service (Pay ₹5,000 to Reveal Surprise)
+// Configuration for Digital Book (₹99) & Instagram Service (₹5,000)
 // Edit `sellerWhatsApp` with your WhatsApp number (country code + digits, e.g. "919876543210").
 window.SITE_CONFIG = {
   sellerName: "Razik",
@@ -7,8 +7,23 @@ window.SITE_CONFIG = {
   // Set your WhatsApp number here (no '+' or spaces), e.g. "919876543210"
   sellerWhatsApp: "",
 
+  book: {
+    badge: "Digital Book • T37 PDF",
+    title: "T37 Colouring Book",
+    price: 99,
+    subtitle: "Pay to Unlock",
+    description:
+      "13-page printable T37 Vandalur Tiger Colouring & Facts Book. Preview sample pages below, pay ₹99 to the UPI QR code, and enter your payment reference to unlock & receive the full PDF on WhatsApp.",
+    revealedTitle: "T37 Colouring Book — Unlocked!",
+    revealedDetails: [
+      "Complete 13-Page Printable PDF (Cover + 12 Activity & Tiger Fact Pages)",
+      "High-Resolution Kid-Friendly Outlines + Certificate Page",
+      "Direct PDF Delivery via WhatsApp once your ₹99 UTR is verified"
+    ]
+  },
+
   service: {
-    badge: "Exclusive • General Service",
+    badge: "Instagram • General Service",
     title: "Instagram Service",
     price: 5000,
     subtitle: "Pay to Reveal",

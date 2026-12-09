@@ -3,104 +3,228 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Instagram Service — Pay ₹5,000 to Reveal</title>
-  <meta name="description" content="Exclusive General Instagram Service. Pay ₹5,000 via UPI QR to reveal the surprise service and connect on WhatsApp." />
+  <title>Digital Book (₹99) &amp; Instagram Service (₹5,000) — Pay via UPI</title>
+  <meta name="description" content="Unlock the T37 Digital Colouring Book (₹99) or reveal the Instagram General Service (₹5,000) via secure NPCI UPI QR and WhatsApp." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="page-wrap">
-    <section class="block-card block-ig" aria-label="Instagram Service Pay to Reveal">
-      <div class="block-head">
-        <div>
-          <span class="block-badge badge-ig" id="svc-badge">Exclusive • General Service</span>
-          <h1 class="block-title" id="svc-title">Instagram Service</h1>
-        </div>
-        <div class="price-tag">
-          <div class="price-amount" id="svc-price">₹5,000</div>
-          <div class="price-note" id="svc-price-note">Pay to Reveal</div>
-        </div>
-      </div>
-
-      <p class="block-desc" id="svc-desc">
-        Exclusive <strong>General Instagram Service</strong>. Pay <strong>₹5,000</strong> to the UPI QR code below and enter your payment reference to reveal the surprise service &amp; connect on WhatsApp.
-      </p>
-
-      <!-- Locked State -->
-      <div id="ig-locked-box" class="ig-vault">
-        <strong>🔒 Surprise Service Locked (₹5,000 Required)</strong>
-        <div class="ig-blurred-lines" aria-hidden="true">
-          <div class="ig-blurred-line">Full Instagram Profile Optimization &amp; Growth Blueprint</div>
-          <div class="ig-blurred-line">Reels Strategy, Content Calendar &amp; Engagement Setup</div>
-          <div class="ig-blurred-line">Direct 1-on-1 Execution Support via WhatsApp</div>
-        </div>
-      </div>
-
-      <!-- Revealed State (shown after ₹5,000 payment confirmation) -->
-      <div id="ig-revealed-box" class="ig-revealed hidden"></div>
-
-      <!-- UPI QR Payment Box -->
-      <div class="qr-pay-box">
-        <div class="qr-row">
-          <button type="button" class="qr-thumb-btn" id="zoom-qr-btn" aria-label="Enlarge UPI QR Code">
-            <img src="assets/upi-qr.jpg" alt="Razik UPI QR Code" />
-          </button>
-          <div class="qr-meta">
-            <strong>Pay ₹5,000 to Razik (UPI)</strong>
-            <span class="upi-chip" id="upi-id-text">raziknishath@okaxis</span>
-            <div class="mini-actions">
-              <button type="button" class="mini-btn" id="copy-upi-btn">Copy UPI ID</button>
-              <a class="mini-btn primary" id="upi-deep-link" href="upi://pay?pa=raziknishath@okaxis&pn=Razik&am=5000&cu=INR&tn=Instagram%20Service">Open UPI App (₹5,000)</a>
+    <div class="sections-grid">
+      <!-- SECTION 1: DIGITAL COLOURING BOOK (₹99) -->
+      <section class="block-card block-book" aria-label="Digital Colouring Book">
+        <div class="block-head">
+          <div class="head-left">
+            <div class="brand-icon icon-book" aria-hidden="true">
+              <!-- Digital Book SVG Logo -->
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                <path d="M8 7h8" />
+                <path d="M8 11h6" />
+              </svg>
+            </div>
+            <div>
+              <span class="block-badge badge-book" id="book-badge">Digital Book • T37 PDF</span>
+              <h1 class="block-title" id="book-title">T37 Colouring Book</h1>
             </div>
           </div>
-        </div>
-        <div class="qr-tap-hint">Tap QR to enlarge • Scan with GPay, PhonePe, or Paytm</div>
-      </div>
-
-      <form id="ig-order-form" class="pay-form">
-        <div class="field-grid two">
-          <div class="field">
-            <label for="ig-name">Your Name</label>
-            <input id="ig-name" type="text" required placeholder="e.g. Arjun" />
-          </div>
-          <div class="field">
-            <label for="ig-handle">Instagram @username</label>
-            <input id="ig-handle" type="text" required placeholder="e.g. @yourhandle" />
+          <div class="price-tag">
+            <div class="price-amount" id="book-price">₹99</div>
+            <div class="price-note" id="book-price-note">Pay to Unlock</div>
           </div>
         </div>
-        <div class="field-grid two">
-          <div class="field">
-            <label for="ig-wa">Your WhatsApp Number</label>
-            <input id="ig-wa" type="tel" required placeholder="e.g. 9876543210" />
+
+        <p class="block-desc" id="book-desc">
+          13-page printable <strong>T37 Vandalur Tiger Colouring &amp; Facts Book</strong>. Preview sample pages below, pay <strong>₹99</strong> to the UPI QR code, and enter your reference to receive the full PDF on WhatsApp.
+        </p>
+
+        <!-- PDF Preview Strip -->
+        <div class="pdf-preview-wrap">
+          <div class="pdf-preview-label">
+            <span>PDF Preview (4 of 13 pages)</span>
+            <span>Tap to view</span>
           </div>
-          <div class="field">
-            <label for="ig-utr">UPI Transaction ID / Ref (₹5,000)</label>
-            <input id="ig-utr" type="text" required minlength="4" placeholder="Enter 12-digit UTR / Ref" />
+          <div class="preview-thumbs">
+            <button type="button" class="preview-thumb" data-preview="assets/previews/cover.png" data-caption="Cover — T37 The Vandalur Tiger Colouring Book">
+              <img src="assets/previews/cover.png" alt="T37 Colouring Book Cover" />
+            </button>
+            <button type="button" class="preview-thumb" data-preview="assets/previews/page-walk.png" data-caption="Sample Page — T37 takes a walk">
+              <img src="assets/previews/page-walk.png" alt="T37 takes a walk sample page" />
+            </button>
+            <button type="button" class="preview-thumb locked" data-locked="true">
+              <img src="assets/previews/page-paws.png" alt="Locked colouring page" />
+              <span class="lock-pill">Pay ₹99</span>
+            </button>
+            <button type="button" class="preview-thumb locked" data-locked="true">
+              <img src="assets/previews/page-swim.png" alt="Locked colouring page" />
+              <span class="lock-pill">Pay ₹99</span>
+            </button>
           </div>
         </div>
-        <label class="terms-check">
-          <input id="ig-terms" type="checkbox" required checked />
-          <span>I agree to the <button type="button" class="link-btn" id="open-terms-btn">Terms &amp; Conditions</button> (NPCI/UPI secure payment &amp; service terms).</span>
-        </label>
-        <button type="submit" class="btn btn-ig">
-          I Paid ₹5,000 — Reveal Surprise &amp; Open WhatsApp
-        </button>
-      </form>
 
-      <div id="ig-wa-result" class="wa-prompt-result hidden" aria-live="polite"></div>
+        <!-- Locked / Revealed Book Details -->
+        <div id="book-locked-box" class="vault-box vault-book">
+          <strong>🔒 Full 13-Page PDF Locked (₹99 Required)</strong>
+          <div class="blurred-lines" aria-hidden="true">
+            <div class="blurred-line">13 Printable T37 Colouring &amp; Tiger Fact Pages (PDF)</div>
+            <div class="blurred-line">Bonus Certificate Page • Instant WhatsApp Sharing</div>
+          </div>
+        </div>
+        <div id="book-revealed-box" class="revealed-box hidden"></div>
 
-      <footer class="card-footer">
-        <span>Secured via NPCI UPI (RBI-regulated banking rails) • No card/PIN stored on this site</span>
-        <button type="button" class="link-btn" id="footer-terms-btn">View Terms &amp; Conditions</button>
-      </footer>
-    </section>
+        <!-- UPI QR Box (₹99) -->
+        <div class="qr-pay-box">
+          <div class="qr-row">
+            <button type="button" class="qr-thumb-btn" data-zoom-qr="book" aria-label="Enlarge ₹99 UPI QR Code">
+              <img src="assets/upi-qr.jpg" alt="Razik UPI QR Code" />
+            </button>
+            <div class="qr-meta">
+              <strong>Pay ₹99 to Razik (UPI)</strong>
+              <span class="upi-chip upi-id-text">raziknishath@okaxis</span>
+              <div class="mini-actions">
+                <button type="button" class="mini-btn copy-upi-btn">Copy UPI ID</button>
+                <a class="mini-btn primary" id="book-upi-link" href="upi://pay?pa=raziknishath@okaxis&pn=Razik&am=99&cu=INR&tn=T37%20Colouring%20Book">Open UPI App (₹99)</a>
+              </div>
+            </div>
+          </div>
+          <div class="qr-tap-hint">Tap QR to enlarge • Scan with GPay, PhonePe, or Paytm</div>
+        </div>
+
+        <form id="book-order-form" class="pay-form">
+          <div class="field-grid two">
+            <div class="field">
+              <label for="book-name">Your Name</label>
+              <input id="book-name" type="text" required placeholder="e.g. Karthik" />
+            </div>
+            <div class="field">
+              <label for="book-wa">Your WhatsApp Number</label>
+              <input id="book-wa" type="tel" required placeholder="e.g. 9876543210" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="book-utr">UPI Transaction ID / Ref (₹99)</label>
+            <input id="book-utr" type="text" required minlength="4" placeholder="Enter 12-digit UTR / Ref" />
+          </div>
+          <label class="terms-check">
+            <input id="book-terms" type="checkbox" required checked />
+            <span>I agree to the <button type="button" class="link-btn open-terms-trigger">Terms &amp; Conditions</button> (NPCI/UPI secure payment &amp; delivery terms).</span>
+          </label>
+          <button type="submit" class="btn btn-book">
+            I Paid ₹99 — Unlock Book &amp; Open WhatsApp
+          </button>
+        </form>
+
+        <div id="book-wa-result" class="wa-prompt-result hidden" aria-live="polite"></div>
+
+        <footer class="card-footer">
+          <span>Secured via NPCI UPI (RBI-regulated banking rails) • Shared on WhatsApp</span>
+          <button type="button" class="link-btn open-terms-trigger">View Terms &amp; Conditions</button>
+        </footer>
+      </section>
+
+      <!-- SECTION 2: INSTAGRAM SERVICE (₹5,000) -->
+      <section class="block-card block-ig" aria-label="Instagram Service Pay to Reveal">
+        <div class="block-head">
+          <div class="head-left">
+            <div class="brand-icon icon-ig" aria-hidden="true">
+              <!-- Instagram SVG Logo -->
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </div>
+            <div>
+              <span class="block-badge badge-ig" id="svc-badge">Instagram • General Service</span>
+              <h2 class="block-title" id="svc-title">Instagram Service</h2>
+            </div>
+          </div>
+          <div class="price-tag">
+            <div class="price-amount" id="svc-price">₹5,000</div>
+            <div class="price-note" id="svc-price-note">Pay to Reveal</div>
+          </div>
+        </div>
+
+        <p class="block-desc" id="svc-desc">
+          Exclusive <strong>General Instagram Service</strong>. Pay <strong>₹5,000</strong> to the UPI QR code below and enter your payment reference to reveal the surprise service &amp; connect on WhatsApp.
+        </p>
+
+        <!-- Locked State -->
+        <div id="ig-locked-box" class="vault-box vault-ig">
+          <strong>🔒 Surprise Service Locked (₹5,000 Required)</strong>
+          <div class="blurred-lines" aria-hidden="true">
+            <div class="blurred-line">Full Instagram Profile Optimization &amp; Growth Blueprint</div>
+            <div class="blurred-line">Reels Strategy, Content Calendar &amp; Engagement Setup</div>
+            <div class="blurred-line">Direct 1-on-1 Execution Support via WhatsApp</div>
+          </div>
+        </div>
+
+        <!-- Revealed State -->
+        <div id="ig-revealed-box" class="revealed-box hidden"></div>
+
+        <!-- UPI QR Payment Box (₹5,000) -->
+        <div class="qr-pay-box">
+          <div class="qr-row">
+            <button type="button" class="qr-thumb-btn" data-zoom-qr="service" aria-label="Enlarge ₹5,000 UPI QR Code">
+              <img src="assets/upi-qr.jpg" alt="Razik UPI QR Code" />
+            </button>
+            <div class="qr-meta">
+              <strong>Pay ₹5,000 to Razik (UPI)</strong>
+              <span class="upi-chip upi-id-text">raziknishath@okaxis</span>
+              <div class="mini-actions">
+                <button type="button" class="mini-btn copy-upi-btn">Copy UPI ID</button>
+                <a class="mini-btn primary" id="upi-deep-link" href="upi://pay?pa=raziknishath@okaxis&pn=Razik&am=5000&cu=INR&tn=Instagram%20Service">Open UPI App (₹5,000)</a>
+              </div>
+            </div>
+          </div>
+          <div class="qr-tap-hint">Tap QR to enlarge • Scan with GPay, PhonePe, or Paytm</div>
+        </div>
+
+        <form id="ig-order-form" class="pay-form">
+          <div class="field-grid two">
+            <div class="field">
+              <label for="ig-name">Your Name</label>
+              <input id="ig-name" type="text" required placeholder="e.g. Arjun" />
+            </div>
+            <div class="field">
+              <label for="ig-handle">Instagram @username</label>
+              <input id="ig-handle" type="text" required placeholder="e.g. @yourhandle" />
+            </div>
+          </div>
+          <div class="field-grid two">
+            <div class="field">
+              <label for="ig-wa">Your WhatsApp Number</label>
+              <input id="ig-wa" type="tel" required placeholder="e.g. 9876543210" />
+            </div>
+            <div class="field">
+              <label for="ig-utr">UPI Transaction ID / Ref (₹5,000)</label>
+              <input id="ig-utr" type="text" required minlength="4" placeholder="Enter 12-digit UTR / Ref" />
+            </div>
+          </div>
+          <label class="terms-check">
+            <input id="ig-terms" type="checkbox" required checked />
+            <span>I agree to the <button type="button" class="link-btn open-terms-trigger">Terms &amp; Conditions</button> (NPCI/UPI secure payment &amp; service terms).</span>
+          </label>
+          <button type="submit" class="btn btn-ig">
+            I Paid ₹5,000 — Reveal Surprise &amp; Open WhatsApp
+          </button>
+        </form>
+
+        <div id="ig-wa-result" class="wa-prompt-result hidden" aria-live="polite"></div>
+
+        <footer class="card-footer">
+          <span>Secured via NPCI UPI (RBI-regulated banking rails) • No card/PIN stored on this site</span>
+          <button type="button" class="link-btn open-terms-trigger">View Terms &amp; Conditions</button>
+        </footer>
+      </section>
+    </div>
   </main>
 
-  <!-- QR Lightbox Modal -->
-  <div id="lightbox-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="UPI QR Code">
+  <!-- Image / QR Lightbox Modal -->
+  <div id="lightbox-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Preview viewer">
     <div class="modal-card">
-      <img id="lightbox-img" src="assets/upi-qr.jpg" alt="Razik UPI QR Code" />
+      <img id="lightbox-img" src="assets/upi-qr.jpg" alt="Preview" />
       <p id="lightbox-caption" class="block-desc" style="margin-bottom: 12px;"></p>
-      <button type="button" id="close-lightbox-btn" class="btn btn-secondary" style="width: 100%;">Close</button>
+      <button type="button" id="close-lightbox-btn" class="btn btn-secondary">Close</button>
     </div>
   </div>
 
@@ -110,10 +234,10 @@
       <h2 class="terms-title">Terms &amp; Conditions</h2>
       <div class="terms-body">
         <p><strong>1. Secure UPI Payment Infrastructure:</strong> Payments are processed directly through India's Unified Payments Interface (<strong>UPI</strong>), operated by the National Payments Corporation of India (<strong>NPCI</strong>) over <strong>RBI-regulated</strong> banking rails via your chosen UPI app (GPay, PhonePe, Paytm, BHIM, etc.). This website never collects, views, or stores your bank login, card details, or UPI PIN.</p>
-        <p><strong>2. Independent Service &amp; Verification:</strong> This service is provided independently by Razik and is not endorsed by or affiliated with RBI, NPCI, or Instagram/Meta. After transferring ₹5,000, submitting a valid 12-digit UTR/reference reveals the service scope and routes confirmation directly to WhatsApp for manual UTR verification.</p>
-        <p><strong>3. Legal &amp; Platform Compliance:</strong> All Instagram consulting, optimization, and growth services are carried out strictly within applicable Indian laws and Instagram's community/platform policies. No unauthorized account access, unlawful activity, or prohibited automation is offered.</p>
-        <p><strong>4. Delivery, Refunds &amp; Support:</strong> Service onboarding begins once your ₹5,000 UPI payment is verified on WhatsApp. If a duplicate or failed debit occurs, bank/NPCI auto-reversal timelines apply; for verified orders not yet initiated, refund or support requests can be raised directly via WhatsApp.</p>
-        <p><strong>5. Privacy:</strong> Details entered here (Name, Instagram @handle, WhatsApp number, and UTR) are used solely to verify your payment and deliver your service via WhatsApp.</p>
+        <p><strong>2. Independent Offerings &amp; Verification:</strong> Both the Digital Colouring Book and Instagram Service are provided independently by Razik and are not endorsed by or affiliated with RBI, NPCI, or Instagram/Meta. After transferring the fee, submitting a valid 12-digit UTR/reference unlocks the confirmation and routes details directly to WhatsApp for manual UTR verification and delivery.</p>
+        <p><strong>3. Legal &amp; Platform Compliance:</strong> Digital book materials are for personal/non-commercial use, and all Instagram consulting and growth services are carried out strictly within applicable Indian laws and Instagram's community/platform policies.</p>
+        <p><strong>4. Delivery, Refunds &amp; Support:</strong> Digital PDF delivery and service onboarding begin once your UPI payment is verified on WhatsApp. If a duplicate or failed debit occurs, bank/NPCI auto-reversal timelines apply; for verified orders not yet initiated, refund or support requests can be raised directly via WhatsApp.</p>
+        <p><strong>5. Privacy:</strong> Details entered here (Name, Instagram @handle, WhatsApp number, and UTR) are used solely to verify your payment and deliver your PDF or service via WhatsApp.</p>
       </div>
       <button type="button" id="close-terms-btn" class="btn btn-secondary">Close</button>
     </div>
