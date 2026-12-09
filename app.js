@@ -8,6 +8,11 @@
   const svcPrice = svc.price || 5000;
 
   // Sync UI with config.js
+  if (cfg.bannerText) {
+    document.querySelectorAll(".marquee-item").forEach((el) => {
+      el.textContent = cfg.bannerText;
+    });
+  }
   document.getElementById("book-badge").textContent = book.badge || "Digital Book • T37 PDF";
   document.getElementById("book-title").textContent = book.title || "T37 Colouring Book";
   document.getElementById("book-price").textContent = `₹${bookPrice.toLocaleString("en-IN")}`;

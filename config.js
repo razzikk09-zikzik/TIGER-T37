@@ -1,6 +1,7 @@
 // Configuration for Digital Book (₹99) & Instagram Service (₹5,000)
 // Edit `sellerWhatsApp` with your WhatsApp number (country code + digits, e.g. "919876543210").
 window.SITE_CONFIG = {
+  bannerText: "✨ SPECIALLY FOR GOUTHAMI • SPECIAL DISCOUNT FOR GOUTHAMI • EXCLUSIVE ACCESS ✨",
   sellerName: "Razik",
   upiId: "raziknishath@okaxis",
   qrImage: "assets/upi-qr.jpg",

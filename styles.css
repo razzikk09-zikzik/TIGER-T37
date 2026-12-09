@@ -34,9 +34,56 @@ body {
     var(--bg);
   color: var(--text);
   line-height: 1.5;
-  display: grid;
-  place-items: center;
-  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 24px;
+}
+
+/* Rolling Top Banner */
+.marquee-bar {
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--book-1), var(--ig-2), var(--ig-3));
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 9px 0;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 22px rgba(221, 42, 123, 0.28);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 18s linear infinite;
+}
+
+.marquee-bar:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  white-space: nowrap;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding-right: 42px;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
 }
 
 img {
@@ -47,6 +94,8 @@ img {
 .page-wrap {
   width: 100%;
   max-width: 1060px;
+  padding: 0 16px;
+  margin: auto 0;
 }
 
 .sections-grid {
