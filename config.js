@@ -1,7 +1,7 @@
 // Configuration for Digital Book (₹99) & Instagram Service (₹5,000)
 // Edit `sellerWhatsApp` with your WhatsApp number (country code + digits, e.g. "919876543210").
 window.SITE_CONFIG = {
-  bannerText: "🐯 SPECIALLY FOR GOUTHAMI • SPECIAL DISCOUNT FOR GOUTHAMI • EXCLUSIVE ACCESS 🐅",
+  bannerText: "🐯 T37 SPECIAL EDITION • EXCLUSIVE DISCOUNT & ACCESS • PAY VIA UPI & WHATSAPP 🐅",
   sellerName: "Razik",
   upiId: "raziknishath@okaxis",
   qrImage: "assets/upi-qr.jpg",
@@ -10,10 +10,10 @@ window.SITE_CONFIG = {
 
   tigerEgg: {
     clicksRequired: 10,
-    envelopeLabel: "Specially for Gouthami",
+    envelopeLabel: "T37 Sealed Tiger Letter",
     envelopeHint: "Tap the 🐯 Tiger Seal 10 times to open the letter",
-    title: "🐯 ROAR! Specially for Gouthami!",
-    message: "Special VIP surprise unlocked! Enjoy exclusive access and mention code T37GOUTHAMI on WhatsApp for your special discount.",
+    title: "🐯 ROAR! Secret Tiger Vault Opened!",
+    message: "Special VIP surprise unlocked! Enjoy exclusive access and mention code T37VIP on WhatsApp for your special discount.",
     alsoRevealCards: false
   },
 

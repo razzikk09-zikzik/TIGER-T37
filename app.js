@@ -279,20 +279,20 @@
   const burstLayer = document.getElementById("burst-layer");
 
   document.getElementById("envelope-label").textContent =
-    egg.envelopeLabel || "Specially for Gouthami";
+    egg.envelopeLabel || "T37 Sealed Tiger Letter";
   document.getElementById("letter-title").textContent =
-    egg.title || "🐯 ROAR! Specially for Gouthami!";
+    egg.title || "🐯 ROAR! Secret Tiger Vault Opened!";
   document.getElementById("letter-msg").textContent =
     egg.message ||
-    "Special VIP surprise unlocked! Enjoy exclusive access and mention code T37GOUTHAMI on WhatsApp for your special discount.";
+    "Special VIP surprise unlocked! Enjoy exclusive access and mention code T37VIP on WhatsApp for your special discount.";
   envelopeHint.textContent =
     egg.envelopeHint || `Tap the 🐯 Tiger Seal ${clicksRequired} times to open the letter`;
 
   document.getElementById("tiger-secret-title").textContent =
-    egg.title || "🐯 ROAR! Specially for Gouthami!";
+    egg.title || "🐯 ROAR! Secret Tiger Vault Opened!";
   document.getElementById("tiger-secret-msg").textContent =
     egg.message ||
-    "Special VIP surprise unlocked! Enjoy exclusive access and mention code T37GOUTHAMI on WhatsApp for your special discount.";
+    "Special VIP surprise unlocked! Enjoy exclusive access and mention code T37VIP on WhatsApp for your special discount.";
 
   let sealTapCount = 0;
   sealCountEl.textContent = `0/${clicksRequired}`;
